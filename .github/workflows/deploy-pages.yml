@@ -30,6 +30,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -41,6 +43,13 @@ jobs:
           cp -r data _site/data
           # Ensure .nojekyll exists so files/folders starting with underscores/dots are served
           touch _site/.nojekyll
+
+      - name: Generate /api/v1/status.json
+        uses: kreier/status-api/.github/actions/generate-status@main
+        with:
+          site_dir: '_site'
+          build_type: 'static'
+          source_path: '.'
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
